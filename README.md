@@ -1,8 +1,6 @@
 # Resampling Strategies for Imbalanced Classification:  
 ## An Empirical Benchmark Across Linear, Distance-Based, and Tree-Based Models
 
-This study evaluates the effect of common resampling strategies on imbalanced binary classification by benchmarking multiple classifiers—including linear models, distance-based methods, tree learners, and ensemble techniques under a consistent hold-out evaluation framework. Performance is assessed using accuracy, recall, F1-score, ROC-AUC, and area under the precision-recall curve (AUPRC), with emphasis on AUPRC due to class imbalance. Results show that resampling effectiveness is strongly model-dependent: tree-based ensembles, particularly XGBoost and Random Forest, benefit most from moderate oversampling (SMOTE or SMOTETomek), achieving the highest overall AUPRC, while linear margin-based models (Logistic Regression and linear SVM) perform best on the original or lightly oversampled data. Distance-based methods such as KNN favor data cleaning via Tomek links rather than synthetic sample generation, and random undersampling consistently degrades precision despite high recall. Overall, the findings demonstrate that no single resampling technique is universally optimal, and that aligning resampling strategy with classifier characteristics is critical for effective imbalanced learning.
-
 ## Background
 
 This notebook presents an informal, empirical exploration of several supervised machine learning classification models, namely K-Nearest Neighbors (KNN), Support Vector Machines (SVM), Logistic Regression, Decision Trees, Random Forests, and Gradient Boosting, and how their performance changes under different class resampling strategies. The focus is on practical behavior rather than formal statistical inference, with the goal of understanding how commonly used imbalance-handling techniques interact with different model families.
@@ -10,6 +8,13 @@ This notebook presents an informal, empirical exploration of several supervised 
 Class imbalance is a recurring issue in applied classification problems such as fraud detection, anomaly identification, and rare-event prediction, where minority-class observations are both scarce and often of primary interest. In such settings, models trained on the original data distribution tend to favor the majority class, producing deceptively high accuracy while underperforming on minority detection. To mitigate this, data-level resampling methods are frequently applied. However, these techniques can alter the geometry of the feature space in ways that affect classifiers differently, sometimes improving recall at the expense of precision or overall calibration.
 
 The resampling techniques evaluated in this notebook include Random Oversampling (ROS), Random Undersampling (RUS), Synthetic Minority Oversampling Technique (SMOTE), Adaptive Synthetic Sampling (ADASYN), undersampling via Tomek Links, and a hybrid SMOTE and Tomek Links approach. Performance is assessed using both threshold-dependent metrics (accuracy, recall, F1-score) and ranking-based metrics (ROC-AUC and AUPRC), with particular emphasis on precision and recall behavior due to class imbalance. Rather than identifying a universally optimal method, this exploration aims to highlight model-dependent trade-offs and provide practical insight into how resampling choices influence classifier performance in imbalanced learning scenarios.
+
+## Key Insights
+1. Tree Based ensembles such as XGBoost and Random forest benefit most from Random Oversampling, achieving the highest overall AUPRC.  
+2. Linear margin-based models such as Logistic Regression and Linear Support Vector machines achieve best AUPRC with Tomek-Link Undersampling or without resampling. This is consistent with the heuristic that creating a clearer, less noisy boundary between classes helps decision-making of these models.
+3. KNN and Decision Tree models both performed best in terms of AUPRC without resampling. Light undersampling improved some metrics for KNN, while SMOTE or SMOTE-Tomek did the same for Decision Tree models.
+4. With the original, highly imbalanced dataset as a baseline, the simpler models performed best. This suggests that simpler models (KNN, Logistic Regression, Linear-SVC, Decision Tree) are also less sensitive to synthetic resampling.
+5. Logistic Regression offers the best average inference times at nominally comparable performance to the more complex models.
 
 ## The dataset    
 
